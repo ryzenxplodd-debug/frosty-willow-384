@@ -1,8 +1,6 @@
-# Heroku container-stack deploy config (the Heroku equivalent of render.yaml).
-# Runs the bot as a WORKER dyno: no web process, no public URL, no port binding.
 build:
   docker:
-    worker: Dockerfile.heroku
+    web: Dockerfile.heroku
 
 run:
-  worker: npm start
+  web: node --max-old-space-size=384 index.js
